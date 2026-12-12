@@ -1,7 +1,9 @@
 import axios from "axios";
 import { Movie, Hall, Session, SeatData } from "./types";
 
-export const api = "http://localhost:4000";
+export const api =
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://localhost:4000";
 
 export async function getMovies() {
   const { data } = await axios.get<Movie[]>(`${api}/movies`);
