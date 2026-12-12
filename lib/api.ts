@@ -1,9 +1,11 @@
 import axios from "axios";
 import { Movie, Hall, Session, SeatData } from "./types";
 
+// Server components call Render directly. Browsers use a same-origin proxy.
 export const api =
-  process.env.NEXT_PUBLIC_API_URL ||
-  "http://localhost:4000";
+  typeof window === "undefined"
+    ? (process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000").replace(/\/+$/, "")
+    : "/api/backend";
 
 export async function getMovies() {
   const { data } = await axios.get<Movie[]>(`${api}/movies`);
