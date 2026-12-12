@@ -21,7 +21,7 @@ export default async function Schedule() {
   ).sort();
 
   return (
-    <main className="cinema-enter mx-auto min-h-screen max-w-[1500px] px-6 py-14 lg:px-12">
+    <main className="lumen-schedule-page cinema-enter mx-auto min-h-screen max-w-[1500px] px-6 py-14 lg:px-12">
 
       <p className="mb-5 text-xs tracking-[0.4em] text-[#d6b583]">
         LUMEN / SHOWTIMES
@@ -59,11 +59,11 @@ export default async function Schedule() {
                 return (
                   <div
                     key={e.id}
-                    className="flex flex-wrap items-center gap-6 rounded-2xl border border-white/10 bg-[#151515] p-5 transition hover:border-[#d6b583]/40"
+                    className="lumen-showtime-card flex flex-wrap items-center gap-6 rounded-2xl border border-white/10 bg-[#151515] p-5 transition hover:border-[#d6b583]/40"
                   >
 
                     {movie && (
-                      <div className="relative h-24 w-40 shrink-0 overflow-hidden rounded-xl">
+                      <div className="lumen-showtime-image relative h-24 w-40 shrink-0 overflow-hidden rounded-xl">
 
                         <Image
                           src={getMovieBackdrop(movie)}
@@ -77,7 +77,7 @@ export default async function Schedule() {
                       </div>
                     )}
 
-                    <div className="min-w-40 flex-1">
+                    <div className="lumen-showtime-info min-w-40 flex-1">
 
                       <h3 className="text-xl font-bold">
                         {movie?.title}

@@ -354,7 +354,7 @@ export default function ReservationsPage() {
       {/* EDIT DIALOG */}
 
       {editing && (
-        <div className="fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-black/80 p-5 backdrop-blur-sm">
+        <div className="admin-modal fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-black/80 p-5 backdrop-blur-sm">
 
           <section
             role="dialog"
@@ -396,15 +396,15 @@ export default function ReservationsPage() {
 
             {/* Кресла */}
 
-            <div className="space-y-3 overflow-x-auto pb-4">
+            <div className="admin-seat-grid space-y-3 overflow-x-auto pb-4">
 
               {rows.map((row) => (
                 <div
                   key={row}
-                  className="flex min-w-max items-center justify-center gap-2"
+                  className="admin-seat-row flex min-w-max items-center justify-center gap-2"
                 >
 
-                  <span className="mr-3 w-6 text-sm text-neutral-500">
+                  <span className="admin-seat-number mr-3 w-6 text-sm text-neutral-500">
                     {row}
                   </span>
 
@@ -430,7 +430,7 @@ export default function ReservationsPage() {
                           onClick={() => toggleTicket(ticket)}
                           aria-pressed={active}
                           title={`Ряд ${ticket.row}, место ${ticket.seat}, ${ticket.price} TJS`}
-                          className={`h-11 w-11 shrink-0 rounded-t-xl border-b-4 text-xs font-bold transition-all duration-300 ${
+                          className={`admin-seat h-11 w-11 shrink-0 rounded-t-xl border-b-4 text-xs font-bold transition-all duration-300 ${
                             disabled
                               ? "cursor-not-allowed border-neutral-700 bg-neutral-800 text-neutral-600"
                               : active
@@ -554,7 +554,7 @@ export default function ReservationsPage() {
       {/* DELETE DIALOG */}
 
       {deleting && (
-        <div className="fixed inset-0 z-[100] grid place-items-center bg-black/80 p-5 backdrop-blur-sm">
+        <div className="admin-modal fixed inset-0 z-[100] grid place-items-center bg-black/80 p-5 backdrop-blur-sm">
 
           <section
             role="dialog"

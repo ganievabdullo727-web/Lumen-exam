@@ -189,34 +189,34 @@ export default function TicketsPage() {
 
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border">
+      <div className="admin-table-scroll overflow-x-auto rounded-2xl border">
 
-        <table className="admin-table">
+        <table className="admin-table" role="table">
 
-          <thead>
-            <tr>
-              <th>Фильм</th>
-              <th>Ряд</th>
-              <th>Место</th>
-              <th>Категория</th>
-              <th>Цена</th>
-              <th>Статус</th>
-              <th>Действия</th>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Фильм</th>
+              <th scope="col" role="columnheader">Ряд</th>
+              <th scope="col" role="columnheader">Место</th>
+              <th scope="col" role="columnheader">Категория</th>
+              <th scope="col" role="columnheader">Цена</th>
+              <th scope="col" role="columnheader">Статус</th>
+              <th scope="col" role="columnheader">Действия</th>
             </tr>
           </thead>
 
-          <tbody>
+          <tbody role="rowgroup">
 
             {filtered.slice(0, limit).map((e) => (
-              <tr key={e.id}>
+              <tr role="row" key={e.id}>
 
-                <td>{getMovieTitle(e)}</td>
+                <td role="cell" data-label="Фильм">{getMovieTitle(e)}</td>
 
-                <td>{e.row}</td>
+                <td role="cell" data-label="Ряд">{e.row}</td>
 
-                <td>{e.seat}</td>
+                <td role="cell" data-label="Место">{e.seat}</td>
 
-                <td className={
+                <td role="cell" data-label="Категория" className={
                   e.type === "vip"
                     ? "text-[#d6b583]"
                     : e.type === "promo"
@@ -226,13 +226,13 @@ export default function TicketsPage() {
                   {e.type.toUpperCase()}
                 </td>
 
-                <td>{e.price} TJS</td>
+                <td role="cell" data-label="Цена">{e.price} TJS</td>
 
-                <td>
+                <td role="cell" data-label="Статус">
                   {e.available ? "Свободно" : "Занято"}
                 </td>
 
-                <td>
+                <td role="cell" data-label="Действия">
                   <div className="flex gap-2">
 
                     <button

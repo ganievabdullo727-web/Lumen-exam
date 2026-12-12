@@ -380,7 +380,7 @@ export function Hall3D({
   onSelect: (id: string) => void;
 }) {
   return (
-    <div className="h-[clamp(420px,65vh,760px)] overflow-hidden rounded-3xl bg-[#080809]">
+    <div className="lumen-hall-3d h-[clamp(420px,65vh,760px)] overflow-hidden rounded-3xl bg-[#080809]">
       <Canvas
         dpr={1}
         frameloop="demand"
@@ -514,7 +514,7 @@ export function Ticket3D({
   movie: string;
 }) {
   return (
-    <div className="h-[300px] overflow-hidden rounded-2xl bg-[#080809]">
+    <div className="lumen-ticket-3d h-[300px] overflow-hidden rounded-2xl bg-[#080809]">
       <Canvas
         frameloop="demand"
         dpr={1}

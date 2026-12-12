@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import axios from "axios";
 import { useLocale, useTranslations } from "next-intl";
@@ -23,6 +23,19 @@ const Ticket3D = dynamic(
   { ssr: false }
 );
 
+const mobileQuery = "(max-width: 800px)";
+function subscribeToMobile(callback: () => void) {
+  const media = window.matchMedia(mobileQuery);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+function getMobileSnapshot() {
+  return window.matchMedia(mobileQuery).matches;
+}
+function getDesktopSnapshot() {
+  return false;
+}
+
 export default function SeatMap({ data }: { data: SeatData }) {
   const { hall, movie, session } = data;
 
@@ -31,7 +44,11 @@ export default function SeatMap({ data }: { data: SeatData }) {
 
   const [tickets, setTickets] = useState(data.tickets);
   const [selected, setSelected] = useState<string[]>([]);
-  const [mode, setMode] = useState<"2d" | "3d">("3d");
+  const isMobile = useSyncExternalStore(
+    subscribeToMobile, getMobileSnapshot, getDesktopSnapshot
+  );
+  const [modeOverride, setMode] = useState<"2d" | "3d" | null>(null);
+  const mode = modeOverride ?? (isMobile ? "2d" : "3d");
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -159,7 +176,7 @@ export default function SeatMap({ data }: { data: SeatData }) {
     : selectedTickets[selectedTickets.length - 1];
 
   return (
-    <div className="cinema-dark space-y-6 rounded-3xl bg-[#101010] p-5 text-white md:p-8">
+    <div className="lumen-seat-map cinema-dark space-y-6 rounded-3xl bg-[#101010] p-5 text-white md:p-8">
 
       <div className="flex flex-wrap items-center justify-between gap-5">
         <div>
@@ -196,20 +213,20 @@ export default function SeatMap({ data }: { data: SeatData }) {
           onSelect={selectSeat}
         />
       ) : (
-        <div className="overflow-x-auto rounded-3xl bg-[#080809] p-6">
+        <div className="lumen-seat-grid overflow-x-auto rounded-3xl bg-[#080809] p-6">
 
-          <div className="mx-auto mb-12 w-4/5 rounded-full bg-[#eee1ce] py-2 text-center text-black">
+          <div className="lumen-seat-screen mx-auto mb-12 w-4/5 rounded-full bg-[#eee1ce] py-2 text-center text-black">
             {t("screen")}
           </div>
 
-          <div className="mx-auto w-max">
+          <div className="lumen-seat-rows mx-auto w-max">
 
             {Array.from({ length: hall.rows }).map((_, row) => (
               <div
                 key={row}
-                className="mb-4 flex items-center gap-2"
+                className="lumen-seat-row mb-4 flex items-center gap-2"
               >
-                <span className="w-8 text-neutral-500">
+                <span className="lumen-seat-number w-8 text-neutral-500">
                   {row + 1}
                 </span>
 
@@ -237,10 +254,10 @@ export default function SeatMap({ data }: { data: SeatData }) {
                         marginLeft:
                           seat === side ||
                           seat === hall.seatsPerRow - side
-                            ? 18
+                            ? "var(--lumen-seat-aisle, 18px)"
                             : 0,
                       }}
-                      className={`h-10 w-10 rounded-t-xl rounded-b-md border-b-4 border-black/40 transition-all ${
+                      className={`lumen-seat h-10 w-10 rounded-t-xl rounded-b-md border-b-4 border-black/40 transition-all ${
                         !ticket?.available
                           ? "bg-neutral-800"
                           : selected.includes(ticket.id)
@@ -267,7 +284,7 @@ export default function SeatMap({ data }: { data: SeatData }) {
         <span className="text-neutral-500">● {t("unavailable")}</span>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="lumen-seat-summary grid gap-6 lg:grid-cols-2">
 
         <section className="space-y-5 rounded-3xl border border-white/10 bg-[#151515] p-6">
 
@@ -317,7 +334,7 @@ export default function SeatMap({ data }: { data: SeatData }) {
               {selectedTickets.map((e) => (
                 <div
                   key={e.id}
-                  className="flex items-center justify-between rounded-xl border border-white/10 p-4"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 p-4"
                 >
                   <div>
                     <p>

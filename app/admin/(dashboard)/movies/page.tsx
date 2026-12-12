@@ -186,27 +186,27 @@ export default function MoviesAdmin() {
         </div>
       </form>
 
-      <div className="overflow-x-auto rounded-2xl border">
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th>Название</th>
-              <th>Жанр</th>
-              <th>Время</th>
-              <th>Рейтинг</th>
-              <th>Действия</th>
+      <div className="admin-table-scroll overflow-x-auto rounded-2xl border">
+        <table className="admin-table" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Название</th>
+              <th scope="col" role="columnheader">Жанр</th>
+              <th scope="col" role="columnheader">Время</th>
+              <th scope="col" role="columnheader">Рейтинг</th>
+              <th scope="col" role="columnheader">Действия</th>
             </tr>
           </thead>
 
-          <tbody>
+          <tbody role="rowgroup">
             {movies.map((e) => (
-              <tr key={e.id}>
-                <td>{e.title}</td>
-                <td>{e.genre}</td>
-                <td>{e.duration} мин.</td>
-                <td>★ {e.rating}</td>
+              <tr role="row" key={e.id}>
+                <td role="cell" data-label="Название">{e.title}</td>
+                <td role="cell" data-label="Жанр">{e.genre}</td>
+                <td role="cell" data-label="Время">{e.duration} мин.</td>
+                <td role="cell" data-label="Рейтинг">★ {e.rating}</td>
 
-                <td>
+                <td role="cell" data-label="Действия">
                   <div className="flex gap-3">
                     <button
                       className="admin-secondary"

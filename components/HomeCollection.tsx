@@ -300,7 +300,7 @@ export default function HomeCollection({
       {totalPages > 1 && (
         <nav
           aria-label={t.page}
-          className="mt-16 rounded-[28px] border border-[var(--site-border)] bg-[var(--site-card)] p-5 md:p-8"
+          className="lumen-collection-pagination mt-16 rounded-[28px] border border-[var(--site-border)] bg-[var(--site-card)] p-5 md:p-8"
         >
 
           {/* Индикатор прогресса */}
@@ -341,7 +341,7 @@ export default function HomeCollection({
 
           {/* Кнопки навигации */}
 
-          <div className="flex flex-wrap items-center justify-between gap-5">
+          <div className="lumen-pagination-row flex flex-wrap items-center justify-between gap-5">
 
             <button
               type="button"
@@ -358,7 +358,7 @@ export default function HomeCollection({
 
             {/* Номера страниц */}
 
-            <div className="flex flex-wrap items-center justify-center gap-2">
+            <div className="lumen-pagination-numbers flex flex-wrap items-center justify-center gap-2">
 
               {pages.map((number, index) => (
                 <div

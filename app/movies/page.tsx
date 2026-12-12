@@ -9,7 +9,7 @@ export default async function MoviesPage() {
   const t = await getTranslations("Cinema");
 
   return (
-    <main className="cinema-enter mx-auto min-h-screen max-w-[1600px] px-6 pb-20 pt-16 md:px-10 lg:px-14 lg:pt-20">
+    <main className="lumen-movies-page cinema-enter mx-auto min-h-screen max-w-[1600px] px-6 pb-20 pt-16 md:px-10 lg:px-14 lg:pt-20">
 
       <section className="mb-12">
 

@@ -28,7 +28,7 @@ export default async function SessionPage({
   ];
 
   return (
-    <main className="cinema-enter mx-auto max-w-[1800px] px-5 py-6 lg:px-10">
+    <main className="lumen-session-page cinema-enter mx-auto max-w-[1800px] px-5 py-6 lg:px-10">
 
       {/* Быстрая навигация */}
 
@@ -70,7 +70,7 @@ export default async function SessionPage({
 
       {/* Информация о фильме */}
 
-      <section className="my-8 flex flex-wrap items-end justify-between gap-6">
+      <section className="lumen-session-info my-8 flex flex-wrap items-end justify-between gap-6">
 
         <div>
 

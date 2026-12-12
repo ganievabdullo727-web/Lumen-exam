@@ -112,7 +112,7 @@ export default function MovieCatalog({
 
       {/* Поиск и Limit */}
 
-      <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-[var(--site-border)] bg-[var(--site-card)] p-5">
+      <div className="lumen-catalog-toolbar flex flex-wrap items-center gap-4 rounded-2xl border border-[var(--site-border)] bg-[var(--site-card)] p-5">
 
         <input
           placeholder={t.search}
@@ -153,7 +153,7 @@ export default function MovieCatalog({
 
       {/* Категории */}
 
-      <div className="flex flex-wrap gap-3">
+      <div className="lumen-catalog-filters flex flex-wrap gap-3">
 
         {categories.map((e) => (
           <button
@@ -201,7 +201,7 @@ export default function MovieCatalog({
       {/* Пагинация */}
 
       {totalPages > 1 && (
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-8">
+        <div className="lumen-catalog-pagination flex flex-wrap items-center justify-center gap-3 pt-8">
 
           <button
             disabled={currentPage === 1}

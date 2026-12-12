@@ -174,33 +174,33 @@ export default function SessionsAdmin() {
         </div>
       </form>
 
-      <div className="overflow-x-auto rounded-2xl border">
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th>Фильм</th>
-              <th>Зал</th>
-              <th>Дата</th>
-              <th>Время</th>
-              <th>Действия</th>
+      <div className="admin-table-scroll overflow-x-auto rounded-2xl border">
+        <table className="admin-table" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Фильм</th>
+              <th scope="col" role="columnheader">Зал</th>
+              <th scope="col" role="columnheader">Дата</th>
+              <th scope="col" role="columnheader">Время</th>
+              <th scope="col" role="columnheader">Действия</th>
             </tr>
           </thead>
 
-          <tbody>
+          <tbody role="rowgroup">
             {sessions.map((e) => (
-              <tr key={e.id}>
-                <td>
+              <tr role="row" key={e.id}>
+                <td role="cell" data-label="Фильм">
                   {movies.find((m) => m.id === e.movieId)?.title}
                 </td>
 
-                <td>
+                <td role="cell" data-label="Зал">
                   {halls.find((h) => h.id === e.hallId)?.name}
                 </td>
 
-                <td>{e.date}</td>
-                <td>{e.time}</td>
+                <td role="cell" data-label="Дата">{e.date}</td>
+                <td role="cell" data-label="Время">{e.time}</td>
 
-                <td>
+                <td role="cell" data-label="Действия">
                   <div className="flex gap-2">
                     <Link
                       href={`/sessions/${e.id}`}

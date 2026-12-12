@@ -123,7 +123,7 @@ export default function AccountPage() {
   }
 
   return (
-    <main className="cinema-enter mx-auto min-h-screen max-w-6xl px-6 py-20">
+    <main className="lumen-account-page cinema-enter mx-auto min-h-screen max-w-6xl px-6 py-20">
 
       <section className="cinema-promo cinema-dark">
 

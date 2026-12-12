@@ -145,8 +145,11 @@ export default function CinematicMotion() {
 
           if (preference.matches) return;
 
+          const requestedEffect = elementEffects.get(entry.target) || "up";
           const effect =
-            elementEffects.get(entry.target) || "up";
+            window.matchMedia("(max-width: 800px)").matches &&
+            (requestedEffect === "left" || requestedEffect === "right")
+              ? "up" : requestedEffect;
 
           entry.target.setAttribute(
             "data-lumen-reveal",

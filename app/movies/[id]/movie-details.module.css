@@ -538,3 +538,24 @@
     transition: none !important;
   }
 }
+@media (max-width: 650px) {
+  .page, .hero, .heroInner, .heroGrid, .heroContent, .container, .section { min-width: 0; max-width: 100%; }
+  .hero { min-height: 0; }
+  .heroInner { padding: 30px 14px; }
+  .heroGrid, .aboutGrid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .poster { width: min(200px, 64%); margin-inline: auto; }
+  .heroContent h1 { font-size: clamp(30px, 8vw, 46px); }
+  .meta, .actions { gap: 10px; }
+  .actions > a, .actions > button { max-width: 100%; min-width: 0; }
+  .container { padding: 0 14px; }
+  .section { padding-block: 28px; }
+  .section h2 { font-size: clamp(26px, 7vw, 38px); margin-bottom: 20px; overflow-wrap: anywhere; }
+  .story, .info { min-width: 0; padding: 15px; }
+  .story p { overflow-wrap: anywhere; font-size: 15px; line-height: 1.7; }
+  .info > div { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 10px; }
+  .info strong { min-width: 0; overflow-wrap: anywhere; }
+  .actorInfo { padding: 12px; overflow-wrap: anywhere; }
+  .actorInfo h3 { font-size: 15px; }
+  .actorInfo p { font-size: 12px; }
+  .session { min-width: 0; padding: 15px; gap: 10px; }
+}

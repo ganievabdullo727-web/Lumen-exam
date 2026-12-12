@@ -444,7 +444,7 @@ function PaperModel({ ticket, movie }: Props) {
 export function Ticket3D({ ticket, movie }: Props) {
   return (
     <div
-      className="relative h-[340px] overflow-hidden rounded-2xl border border-white/10"
+      className="lumen-ticket-3d relative h-[340px] overflow-hidden rounded-2xl border border-white/10"
       style={{
         background:
           "radial-gradient(ellipse at center, #352a20, #0b0b0b 75%)",

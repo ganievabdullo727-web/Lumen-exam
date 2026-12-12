@@ -1,0 +1,118 @@
+/* Mobile-only layout: keep content accessible, remove sideways scrolling. */
+@media (max-width: 800px) {
+  html, body {
+    max-inline-size: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+  @supports not (overflow: clip) { html { overflow-x: hidden; } }
+
+  .lumen-public, .lumen-admin { min-inline-size: 0; max-inline-size: 100%; overflow-x: clip; min-height: 100svh; }
+  .lumen-public :where(main, section, article, form, nav),
+  .lumen-admin :where(main, section, article, form, nav) { min-inline-size: 0; max-inline-size: 100%; }
+  .lumen-public :where(h1, h2, h3, p, a, button),
+  .lumen-admin :where(h1, h2, h3, p, a, button, td) { overflow-wrap: anywhere; }
+  .lumen-public :where(button, input, select, textarea, iframe),
+  .lumen-admin :where(button, input, select, textarea, iframe) { max-inline-size: 100%; }
+  .lumen-public :where(input, select, textarea),
+  .lumen-admin :where(input, select, textarea) { min-inline-size: 0; font-size: 16px; }
+
+  .lumen-header {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center;
+    gap: 8px 10px; padding: 10px max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
+  }
+  .lumen-brand { gap: 7px; min-width: 0; }
+  .lumen-logo { width: 36px; height: 36px; font-size: 23px; flex: none; border-radius: 11px; }
+  .lumen-brand h2 { font-size: 15px; letter-spacing: 1.6px; }
+  .lumen-brand p { font-size: 7px; }
+  .lumen-navigation { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: 4px; min-width: 0; }
+  .lumen-navigation a { display: grid; place-items: center; text-align: center; min-height: 40px; padding: 6px 2px; font-size: clamp(10px, 2.6vw, 14px); line-height: 1.25; }
+  .lumen-controls { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(86px, 1.15fr) 68px minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: 6px; min-width: 0; width: 100%; }
+  .lumen-controls > * { min-width: 0; max-width: 100%; }
+  .language-switch { width: 100%; height: 40px; }
+  .language-switch button { font-size: 11px; }
+  .theme-switch { width: 68px; height: 40px; }
+  .theme-sun, .theme-moon { width: 26px; height: 28px; font-size: 17px; }
+  .theme-indicator { top: 5px; width: 28px; height: 28px; transform: translateX(30px); }
+  .theme-indicator span { font-size: 18px; }
+  .theme-switch.light .theme-indicator { transform: translateX(0); }
+  .lumen-controls > a { display: flex; align-items: center; justify-content: center; gap: 3px; width: 100%; min-height: 40px; min-width: 0; padding: 5px 3px; font-size: 11px; line-height: 1.2; text-align: center; white-space: normal; }
+  .lumen-controls > a[href="/account"] > span, .lumen-controls .dashboard-arrow { display: none; }
+
+  .lumen-hero { min-height: clamp(480px, 72svh, 680px); }
+  .hero-information { min-width: 0; padding: 42px 16px 100px; }
+  .hero-information h1 { font-size: clamp(32px, 8.5vw, 54px); }
+  .hero-eyebrow { margin-bottom: 16px; letter-spacing: 2px; }
+  .hero-meta { gap: 8px 14px; margin: 18px 0; }
+  .hero-description { line-height: 1.65; }
+  .hero-actions { gap: 10px; margin-top: 24px; }
+  .hero-primary, .hero-secondary { min-height: 48px; max-width: 100%; padding: 12px 16px; gap: 8px; text-align: center; }
+  .hero-bottom { left: 16px; right: 16px; bottom: 20px; gap: 8px; }
+  .hero-pagination { min-width: 0; gap: 5px; }
+  .hero-pagination button { width: 7px; flex: none; }
+  .hero-pagination button.active { width: 20px; }
+  .hero-controls { flex: none; gap: 6px; }
+  .hero-controls button { width: 34px; height: 34px; }
+  .cinema-marquee { max-width: 100%; overflow: hidden; }
+  .cinema-promo { padding: 24px; min-height: 0; }
+  .cinema-promo h1 { font-size: clamp(29px, 8vw, 48px); }
+  .cinema-feature { min-width: 0; min-height: 0; padding: 22px; }
+
+  .lumen-movies-page, .lumen-schedule-page, .lumen-account-page { padding: 32px 14px 52px; }
+  .lumen-session-page { padding: 16px 10px 42px; }
+  .lumen-movies-page h1, .lumen-schedule-page h1, .lumen-session-info h1 { font-size: clamp(29px, 8vw, 48px); line-height: 1.12; }
+  .lumen-catalog-toolbar { padding: 12px; gap: 12px; }
+  .lumen-catalog-toolbar input { flex: 1 1 100%; width: 100%; min-width: 0; padding: 12px; }
+  .lumen-catalog-toolbar > div { flex-wrap: wrap; gap: 8px; min-width: 0; }
+  .lumen-catalog-filters { gap: 8px; }
+  .lumen-catalog-filters button { padding: 10px 14px; min-height: 42px; }
+  #movie-catalog .cinema-card { min-width: 0; }
+  #movie-catalog .cinema-card h2 { font-size: 21px; }
+  #movie-catalog .cinema-card .flex { flex-wrap: wrap; }
+  .lumen-catalog-pagination { gap: 7px; }
+  .lumen-catalog-pagination > button { min-width: 0; padding: 9px 10px; min-height: 40px; }
+  .lumen-collection-pagination { margin-top: 28px; padding: 14px; border-radius: 20px; }
+  .lumen-collection-pagination > div:first-child > div:first-child { flex-wrap: wrap; gap: 8px; }
+  .lumen-pagination-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .lumen-pagination-numbers { grid-column: 1 / -1; grid-row: 1; gap: 6px; min-width: 0; }
+  .lumen-pagination-numbers > div { gap: 4px; }
+  .lumen-pagination-numbers button { width: 36px; height: 36px; }
+  .lumen-pagination-numbers button[aria-current="page"] { transform: none; scale: 1; }
+  .lumen-pagination-row > button { width: 100%; justify-content: center; min-height: 44px; padding: 8px; gap: 5px; font-size: 12px; }
+  .lumen-showtime-card { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; padding: 12px; gap: 12px; }
+  .lumen-showtime-image { width: 100%; height: auto; aspect-ratio: 16 / 10; }
+  .lumen-showtime-info { min-width: 0; }
+  .lumen-showtime-card h3 { font-size: clamp(18px, 4.5vw, 24px); }
+  .lumen-showtime-card > div:not(.lumen-showtime-image):not(.lumen-showtime-info) { min-width: 0; padding-inline: 0; }
+  .lumen-showtime-card > a { width: 100%; padding: 12px 8px; text-align: center; font-size: 12px; min-height: 44px; }
+  .lumen-session-info { gap: 12px; }
+  .lumen-session-info > div { min-width: 0; max-width: 100%; }
+  .lumen-session-page > div:first-child { padding: 10px; gap: 8px; }
+  .lumen-session-page > div:first-child a { padding: 9px 10px; }
+
+  .lumen-seat-map { --lumen-seat-aisle: clamp(3px, 1vw, 9px); padding: 10px; border-radius: 20px; min-width: 0; }
+  .lumen-seat-map > div:first-child { gap: 10px; }
+  .lumen-seat-map > div:first-child h2 { font-size: 24px; }
+  .lumen-seat-map > div:first-child > div:last-child { max-width: 100%; }
+  .lumen-seat-grid { width: 100%; min-width: 0; overflow: visible; padding: 12px 5px; border-radius: 16px; }
+  .lumen-seat-screen { margin-bottom: 22px; font-size: 12px; }
+  .lumen-seat-rows { width: 100%; max-width: 620px; min-width: 0; }
+  .lumen-seat-row { width: 100%; min-width: 0; justify-content: center; gap: clamp(2px, .65vw, 6px); margin-bottom: 9px; }
+  .lumen-seat-number { flex: 0 0 16px; width: 16px; font-size: 11px; text-align: center; }
+  .lumen-seat { flex: 1 1 0; min-width: 0; width: auto; max-width: 44px; height: clamp(34px, 7.5vw, 42px); padding: 0; font-size: clamp(10px, 2.5vw, 13px); border-radius: 7px 7px 4px 4px; border-bottom-width: 3px; touch-action: manipulation; }
+  .lumen-seat-summary { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .lumen-seat-summary > section { min-width: 0; padding: 14px; border-radius: 18px; }
+  .lumen-seat-summary > section > div { min-width: 0; }
+  .lumen-hall-3d { width: 100%; min-width: 0; height: clamp(260px, 52svh, 420px); }
+  .lumen-ticket-3d { width: 100%; min-width: 0; height: clamp(220px, 38svh, 320px); }
+}
+@media (max-width: 360px) {
+  .lumen-header { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .lumen-navigation { grid-row: 2; }
+  .lumen-controls { grid-row: 3; }
+  .hero-information { padding-inline: 12px; }
+  .hero-bottom { left: 12px; right: 12px; }
+}
+@media (max-width: 800px) and (max-height: 500px) { .lumen-header { position: relative; } }

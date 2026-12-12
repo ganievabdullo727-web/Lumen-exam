@@ -259,27 +259,27 @@ export default function Dashboard() {
         ) : reservations.length === 0 ? (
           <p className="admin-empty">Бронирований пока нет</p>
         ) : (
-          <div className="admin-table-wrap">
+          <div className="admin-table-scroll admin-table-wrap">
 
-            <table className="admin-table">
-              <thead>
-                <tr>
-                  <th>Фильм</th>
-                  <th>Кинозал</th>
-                  <th>Места</th>
-                  <th>Сумма</th>
-                  <th>Статус</th>
+            <table className="admin-table" role="table">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Фильм</th>
+                  <th scope="col" role="columnheader">Кинозал</th>
+                  <th scope="col" role="columnheader">Места</th>
+                  <th scope="col" role="columnheader">Сумма</th>
+                  <th scope="col" role="columnheader">Статус</th>
                 </tr>
               </thead>
 
-              <tbody>
+              <tbody role="rowgroup">
                 {reservations.slice(0, 5).map((e) => (
-                  <tr key={e.id}>
-                    <td>{e.movie}</td>
-                    <td>{e.hall}</td>
-                    <td>{e.seats.length}</td>
-                    <td>{e.total} TJS</td>
-                    <td>
+                  <tr role="row" key={e.id}>
+                    <td role="cell" data-label="Фильм">{e.movie}</td>
+                    <td role="cell" data-label="Кинозал">{e.hall}</td>
+                    <td role="cell" data-label="Места">{e.seats.length}</td>
+                    <td role="cell" data-label="Сумма">{e.total} TJS</td>
+                    <td role="cell" data-label="Статус">
                       <span className="admin-status">
                         ● Подтверждено
                       </span>

@@ -556,3 +556,25 @@
     transition: none !important;
   }
 }
+@media (max-width: 800px) {
+  .collection { min-width: 0; padding: 38px 14px; }
+  .heading { gap: 16px; margin-bottom: 24px; }
+  .heading > div { min-width: 0; max-width: 100%; }
+  .heading h2 { font-size: clamp(29px, 7vw, 48px); overflow-wrap: anywhere; }
+  .eyebrow { letter-spacing: 2px; }
+  .toolbar { padding: 12px; gap: 12px; }
+  .limit { flex-wrap: wrap; gap: 8px; min-width: 0; }
+  .grid { min-width: 0; }
+  .card[data-reveal="true"]:nth-child(4n + 2),
+  .card[data-reveal="true"]:nth-child(4n + 4) { animation-name: revealUp; }
+  .top { left: 12px; right: 12px; top: 12px; }
+  .badge, .rating { padding: 6px 9px; font-size: 10px; }
+  .content, .featured .content { padding: 18px; }
+  .featured h3 { font-size: clamp(24px, 5vw, 36px); }
+  .bottom { gap: 8px; }
+  .arrow { flex: none; width: 32px; height: 32px; }
+}
+@media (max-width: 480px) {
+  .grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(250px, auto); }
+  .card { min-height: 250px; }
+}

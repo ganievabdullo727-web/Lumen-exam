@@ -4,6 +4,7 @@ import "./theme.css";
 import "./cinematic.css";
 import "./premieres.css";
 import "./motion-plus.css";
+import "./mobile.css";
 
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
