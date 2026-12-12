@@ -1,0 +1,296 @@
+.loader {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: grid;
+  place-items: center;
+
+  min-height: 75vh;
+  padding: 60px 24px;
+
+  background: var(--site-bg, #0c0c0c);
+  color: var(--site-fg, #f5f1eb);
+}
+
+.ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: radial-gradient(
+    ellipse at center,
+    #9e202325,
+    transparent 55%
+  );
+
+  animation: ambientPulse 4s ease-in-out infinite;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  max-width: 340px;
+
+  animation: entrance 0.8s
+    cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Вращающаяся киноплёнка */
+
+.scene {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 220px;
+  height: 220px;
+  margin-bottom: 35px;
+
+  animation: floating 3s ease-in-out infinite;
+}
+
+.reel {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 135px;
+  height: 135px;
+
+  border: 3px solid #d6b583;
+  border-radius: 50%;
+
+  background: conic-gradient(
+    #57432c,
+    #e7c99b,
+    #796044,
+    #f3dbb3,
+    #57432c
+  );
+
+  box-shadow:
+    inset 0 0 0 5px #00000035,
+    inset 0 0 18px #00000060,
+    0 12px 0 #59442d,
+    0 20px 35px #00000050,
+    0 0 50px #d6b58320;
+
+  animation: reelSpin 3.5s linear infinite;
+}
+
+.hole {
+  position: absolute;
+
+  width: 33px;
+  height: 33px;
+
+  border: 2px solid #8b704e;
+  border-radius: 50%;
+
+  background: #171313;
+
+  box-shadow:
+    inset 0 5px 8px #000000,
+    0 1px 1px #ffffff70;
+}
+
+.center {
+  width: 23px;
+  height: 23px;
+
+  border: 4px solid #b39770;
+  border-radius: 50%;
+
+  background: #211a15;
+
+  box-shadow: 0 0 0 4px #ffffff15;
+}
+
+/* Световые кольца */
+
+.orbit,
+.orbitSecond {
+  position: absolute;
+
+  width: 190px;
+  height: 190px;
+
+  border: 1px solid #d6b58315;
+  border-radius: 50%;
+}
+
+.orbit {
+  border-top-color: #e53632;
+  border-right-color: #e5363260;
+
+  animation: reelSpin 1.8s linear infinite;
+}
+
+.orbitSecond {
+  width: 215px;
+  height: 215px;
+
+  border-bottom-color: #d6b58380;
+
+  animation: reelSpin 4s linear infinite reverse;
+}
+
+/* Логотип */
+
+.brand {
+  font-size: clamp(38px, 8vw, 54px);
+  font-weight: 900;
+  letter-spacing: 9px;
+
+  animation: entrance 0.8s 0.1s both;
+}
+
+.brand span {
+  color: #e53632;
+}
+
+.subtitle {
+  margin-top: 10px;
+
+  color: #d6b583;
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 4px;
+
+  animation: entrance 0.8s 0.2s both;
+}
+
+/* Полоса загрузки */
+
+.progress {
+  position: relative;
+  overflow: hidden;
+
+  width: 250px;
+  max-width: 100%;
+  height: 4px;
+  margin-top: 40px;
+
+  border-radius: 30px;
+
+  background: var(--site-border, #ffffff15);
+}
+
+.progressLine {
+  position: absolute;
+
+  width: 40%;
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    #a51b22,
+    #ff4840,
+    #e9c794
+  );
+
+  box-shadow: 0 0 15px #e53632;
+
+  animation: progressMove 1.6s ease-in-out infinite;
+}
+
+.status {
+  margin-top: 22px;
+
+  color: var(--site-muted, #a39b96);
+  font-size: 14px;
+
+  animation: textPulse 1.8s ease-in-out infinite;
+}
+
+.caption {
+  margin-top: 40px;
+
+  color: #d6b583;
+  font-size: 9px;
+  letter-spacing: 4px;
+  opacity: 0.7;
+}
+
+/* Анимации */
+
+@keyframes reelSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floating {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes progressMove {
+  from {
+    transform: translateX(-110%);
+  }
+
+  to {
+    transform: translateX(360%);
+  }
+}
+
+@keyframes ambientPulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes textPulse {
+  0%, 100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes entrance {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader *,
+  .loader *::before,
+  .loader *::after {
+    animation: none !important;
+  }
+
+  .progressLine {
+    left: 30%;
+  }
+}

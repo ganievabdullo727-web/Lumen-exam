@@ -1,0 +1,337 @@
+.lumen-admin {
+  --admin-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  background: #0b0b0c;
+}
+
+/* Sidebar */
+
+.lumen-admin .admin-sidebar {
+  background: linear-gradient(160deg, #181313, #101010 65%);
+  border-right: 1px solid #ffffff0d;
+  animation: sidebarEntrance 0.7s var(--admin-ease) backwards;
+}
+
+.lumen-admin .admin-nav a {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition: all 0.35s var(--admin-ease);
+}
+
+.lumen-admin .admin-nav a:hover {
+  background: #ffffff08;
+  padding-left: 20px;
+}
+
+.lumen-admin .admin-nav a.active {
+  background: linear-gradient(110deg, #a51c222e, #e5363208);
+  border-color: #e5363225;
+  color: #ff6961;
+}
+
+.lumen-admin .admin-nav a.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  width: 3px;
+  height: 60%;
+  border-radius: 5px;
+  background: #e53632;
+  box-shadow: 0 0 15px #e53632;
+  animation: activeNavigation 0.45s var(--admin-ease);
+}
+
+.lumen-admin .admin-nav a span {
+  transition: transform 0.4s var(--admin-ease);
+}
+
+.lumen-admin .admin-nav a:hover span {
+  transform: scale(1.2) rotate(-8deg);
+}
+
+/* Header */
+
+.lumen-admin .admin-topbar {
+  background: #111111;
+  border-bottom: 1px solid #ffffff0d;
+  animation: adminHeaderEntrance 0.7s var(--admin-ease);
+}
+
+.lumen-admin .admin-profile {
+  transition: transform 0.4s var(--admin-ease);
+}
+
+.lumen-admin .admin-profile:hover {
+  transform: translateY(-3px);
+}
+
+/* Карточки */
+
+.lumen-admin .admin-card,
+.lumen-admin .admin-stat {
+  position: relative;
+  border: 1px solid #ffffff0f;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #1b1919, #131313);
+  transition:
+    border-color 0.4s,
+    box-shadow 0.4s,
+    translate 0.4s var(--admin-ease);
+}
+
+.lumen-admin .admin-card:hover,
+.lumen-admin .admin-stat:hover {
+  border-color: #d6b58340;
+  translate: 0 -3px;
+  box-shadow: 0 15px 40px #00000035;
+}
+
+/* Движущиеся блики на статистике */
+
+.lumen-admin .admin-stat {
+  overflow: hidden;
+}
+
+.lumen-admin .admin-stat::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    #d6b58312,
+    transparent 80%
+  );
+  animation: adminShine 7s ease-in-out 2;
+}
+
+/* Основные кнопки */
+
+.lumen-admin .admin-primary {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ef413a, #c91f25);
+  color: white;
+  box-shadow: inset 0 1px 0 #ffffff25;
+  transition: all 0.4s var(--admin-ease);
+}
+
+.lumen-admin .admin-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    #ffffff30,
+    transparent
+  );
+  transform: translateX(-130%);
+  transition: transform 0.7s ease;
+}
+
+.lumen-admin .admin-primary:hover::after {
+  transform: translateX(130%);
+}
+
+.lumen-admin .admin-primary:hover {
+  translate: 0 -3px;
+  box-shadow: 0 8px 30px #e5363235;
+}
+
+.lumen-admin .admin-secondary {
+  border-radius: 10px;
+  transition: all 0.35s var(--admin-ease);
+}
+
+.lumen-admin .admin-secondary:hover {
+  border-color: #d6b583;
+  color: #d6b583;
+  background: #d6b58310;
+}
+
+.lumen-admin .admin-danger {
+  border-radius: 10px;
+  transition: all 0.35s var(--admin-ease);
+}
+
+.lumen-admin .admin-danger:hover {
+  background: #e5363220;
+  border-color: #e53632;
+  color: #ff6961;
+}
+
+.lumen-admin button:not(:disabled):active {
+  scale: 0.96;
+}
+
+/* Таблицы */
+
+.lumen-admin .admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.lumen-admin .admin-table th {
+  padding: 18px;
+  background: #1c1919;
+  color: #d6b583;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.lumen-admin .admin-table td {
+  padding: 16px 18px;
+  border-bottom: 1px solid #ffffff08;
+  transition: background-color 0.3s;
+}
+
+.lumen-admin .admin-table tbody tr:hover td {
+  background: #ffffff06;
+}
+
+/* Input, Select, Textarea */
+
+.lumen-admin input,
+.lumen-admin select,
+.lumen-admin textarea {
+  background: #101010;
+  border: 1px solid #ffffff15;
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: #f5f1eb;
+  transition: all 0.35s var(--admin-ease);
+}
+
+.lumen-admin input:focus,
+.lumen-admin select:focus,
+.lumen-admin textarea:focus {
+  outline: none;
+  border-color: #d6b583;
+  box-shadow: 0 0 0 4px #d6b58312;
+}
+
+/* Анимированный логотип */
+
+.lumen-admin .admin-logo {
+  animation: adminLogoEntrance 1s var(--admin-ease);
+}
+
+.lumen-admin .admin-brand:hover .admin-logo {
+  transform: rotate(-8deg) scale(1.08);
+  transition: transform 0.4s var(--admin-ease);
+}
+
+/* Ошибки */
+
+.lumen-admin .admin-error {
+  animation: adminErrorEntrance 0.45s ease;
+  border-radius: 12px;
+}
+
+/* Загрузка */
+
+.admin-loading {
+  animation: adminLoading 1.5s ease-in-out infinite;
+}
+
+/* Keyframes */
+
+@keyframes sidebarEntrance {
+  from {
+    opacity: 0;
+    transform: translateX(-35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes adminHeaderEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes activeNavigation {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes adminShine {
+  0%,
+  35% {
+    transform: translateX(-130%);
+  }
+
+  65%,
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes adminLogoEntrance {
+  from {
+    opacity: 0;
+    transform: scale(0.7) rotate(-15deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes adminErrorEntrance {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes adminLoading {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumen-admin *,
+  .lumen-admin *::before,
+  .lumen-admin *::after,
+  .admin-loading {
+    animation: none !important;
+    transition: none !important;
+  }
+}

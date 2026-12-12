@@ -1,0 +1,769 @@
+/* ===================================== */
+/* LUMEN — CINEMATIC MOTION SYSTEM       */
+/* ===================================== */
+
+:root {
+  --film-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ===================================== */
+/* HOME HERO                             */
+/* ===================================== */
+
+.lumen-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 82vh;
+  overflow: hidden;
+  background: #110c0c;
+  color: #f5f1eb;
+}
+
+.hero-backgrounds,
+.hero-background,
+.hero-overlay,
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-background {
+  opacity: 0;
+
+  transition: opacity 1.3s ease;
+}
+
+.hero-background.active {
+  opacity: 1;
+}
+
+.hero-movie-image {
+  object-fit: cover;
+  transform: scale(1.08);
+}
+
+.hero-background.active .hero-movie-image {
+  animation: kenBurns 12s linear both;
+}
+
+.hero-paused .hero-movie-image {
+  animation-play-state: paused !important;
+}
+
+.hero-overlay {
+  background: linear-gradient(
+    90deg,
+    #000000ed,
+    #000000a0 40%,
+    #00000012 85%
+  );
+}
+
+.hero-vignette {
+  background: linear-gradient(
+    0deg,
+    #0c0c0c,
+    transparent 35%,
+    transparent 80%,
+    #00000040
+  );
+}
+
+.hero-information {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1600px;
+  margin: auto;
+  padding: 100px 6% 140px;
+}
+
+.hero-eyebrow {
+  margin-bottom: 30px;
+  color: #d6b583;
+  font-size: 11px;
+  letter-spacing: 5px;
+  animation: filmRise 0.8s both;
+}
+
+.hero-badge {
+  display: inline-flex;
+  padding: 9px 16px;
+  border-radius: 7px;
+  background: #e53632;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: filmRise 0.8s 0.1s both;
+}
+
+.hero-information h1 {
+  max-width: 1100px;
+  margin: 24px 0;
+  font-size: clamp(48px, 7vw, 115px);
+  font-weight: 850;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  animation: filmTitle 1s 0.15s both;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 28px 0;
+  font-size: 14px;
+  color: #d2ceca;
+  animation: filmRise 0.8s 0.25s both;
+}
+
+.hero-description {
+  max-width: 560px;
+  color: #bdb8b4;
+  font-size: 16px;
+  line-height: 1.9;
+  animation: filmRise 0.8s 0.35s both;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 35px;
+  animation: filmRise 0.8s 0.45s both;
+}
+
+/* Кинематографические кнопки */
+
+.hero-primary,
+.hero-secondary {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  overflow: hidden;
+  min-height: 54px;
+  padding: 0 28px;
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background 0.4s,
+    transform 0.4s var(--film-ease),
+    box-shadow 0.4s;
+}
+
+.hero-primary {
+  background: linear-gradient(
+    120deg,
+    #ef453d,
+    #c92124
+  );
+
+  color: white;
+
+  box-shadow:
+    inset 0 1px 1px #ffffff35,
+    0 8px 30px #e5363225;
+}
+
+.hero-secondary {
+  border: 1px solid #ffffff25;
+  background: #101010c9;
+  color: #f5f1eb;
+}
+
+.hero-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    #ffffff33,
+    transparent 80%
+  );
+
+  transform: translateX(-150%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hero-primary:hover::before {
+  transform: translateX(150%);
+}
+
+.hero-primary:hover,
+.hero-secondary:hover {
+  transform: translateY(-4px);
+}
+
+.hero-primary:active,
+.hero-secondary:active {
+  transform: scale(0.96);
+}
+
+.hero-primary span {
+  font-size: 21px;
+  transition: transform 0.35s;
+}
+
+.hero-primary:hover span {
+  transform: translate(3px, -3px);
+}
+
+/* Управление слайдером */
+
+.hero-bottom {
+  position: absolute;
+  z-index: 6;
+  bottom: 42px;
+  left: 6%;
+  right: 6%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.hero-pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-pagination button {
+  width: 12px;
+  height: 7px;
+  border-radius: 20px;
+  background: #ffffff45;
+  transition:
+    width 0.6s var(--film-ease),
+    background 0.4s;
+}
+
+.hero-pagination button.active {
+  width: 42px;
+  background: #e53632;
+}
+
+.hero-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.hero-controls button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid #ffffff30;
+  background: #151515;
+  color: #fff;
+  font-size: 19px;
+}
+
+.hero-controls button:hover {
+  background: #e53632;
+  border-color: #e53632;
+}
+
+.hero-timeline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #ffffff10;
+}
+
+.hero-timeline > div {
+  height: 100%;
+  background: #e53632;
+  transform-origin: left;
+  animation: filmProgress 7s linear both;
+}
+
+.hero-timeline.stopped > div {
+  animation-play-state: paused;
+}
+
+/* ===================================== */
+/* АНИМИРОВАННАЯ КИНОЛЕНТА               */
+/* ===================================== */
+
+.cinema-marquee {
+  overflow: hidden;
+  padding: 23px 0;
+  border-block: 1px solid var(--site-border);
+  background: var(--site-card);
+}
+
+.cinema-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: cinemaMarquee 28s linear 1;
+}
+
+.cinema-marquee:hover .cinema-marquee-track {
+  animation-play-state: paused;
+}
+
+.cinema-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  padding-right: 50px;
+}
+
+.cinema-marquee-group span {
+  color: var(--site-muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  white-space: nowrap;
+}
+
+.cinema-marquee-group b {
+  color: #e53632;
+  font-size: 15px;
+}
+
+/* ===================================== */
+/* КАРТОЧКИ ФИЛЬМОВ                      */
+/* ===================================== */
+
+.cinema-card {
+  position: relative;
+  overflow: hidden;
+
+  transition:
+    transform 0.5s var(--film-ease),
+    border-color 0.4s,
+    box-shadow 0.5s;
+}
+
+.cinema-card:hover {
+  transform: translateY(-8px);
+
+  box-shadow:
+    0 18px 35px #00000030,
+    0 0 0 1px #d6b58330;
+}
+
+.cinema-card img {
+  transition:
+    transform 0.9s var(--film-ease),
+    filter 0.6s;
+}
+
+.cinema-card:hover img {
+  transform: scale(1.09);
+  filter: brightness(1.1);
+}
+
+/* ===================================== */
+/* IMAX / DOLBY / VIP                     */
+/* ===================================== */
+
+.cinema-feature {
+  position: relative;
+  overflow: hidden;
+
+  min-height: 230px;
+  padding: 30px;
+
+  border: 1px solid var(--site-border);
+  border-radius: 22px;
+
+  background: var(--site-card);
+  color: var(--site-fg);
+
+  transition:
+    transform 0.5s,
+    border-color 0.5s,
+    background 0.4s;
+}
+
+.cinema-feature:hover {
+  transform: translateY(-6px);
+  border-color: #d6b58380;
+}
+
+.feature-number {
+  position: absolute;
+  top: 24px;
+  right: 26px;
+  color: var(--site-muted);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.feature-icon {
+  margin-bottom: 30px;
+  color: var(--site-gold);
+  font-size: 48px;
+}
+
+.cinema-feature[data-cinema-reveal] .feature-icon {
+  animation: featureFloat 3s ease-in-out 1;
+}
+
+.cinema-feature h3 {
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.cinema-feature p {
+  margin-top: 10px;
+  color: var(--site-muted);
+  font-size: 13px;
+}
+
+/* ===================================== */
+/* PROMO BANNER                          */
+/* ===================================== */
+
+.cinema-promo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 350px;
+  padding: clamp(30px, 6vw, 80px);
+  border: 1px solid #ffffff18;
+  border-radius: 28px;
+  background: #1a1011;
+}
+
+.cinema-promo-light {
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at center,
+    #7d202045,
+    transparent 50%
+  );
+  animation: promoLighting 8s ease-in-out 1;
+}
+
+.cinema-promo-logo {
+  position: absolute;
+  right: 4%;
+  bottom: -30%;
+  font-size: clamp(220px, 30vw, 460px);
+  font-weight: 900;
+  line-height: 1;
+  color: #ffffff07;
+  pointer-events: none;
+  animation: promoLogo 4s var(--film-ease) both;
+}
+
+/* ===================================== */
+/* ПОЯВЛЕНИЕ ПРИ ПРОКРУТКЕ                */
+/* ===================================== */
+
+[data-cinema-reveal="true"] {
+  animation:
+    revealElement 0.75s
+    var(--film-ease)
+    var(--reveal-delay, 0ms)
+    backwards;
+}
+
+/* Административная панель */
+
+.admin-stat {
+  position: relative;
+  overflow: hidden;
+}
+
+.admin-stat::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    #d6b5830c,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+
+.admin-stat[data-cinema-reveal]::after {
+  animation: statShine 2.5s ease-out 1;
+}
+
+.admin-stat[data-cinema-reveal] h2 {
+  animation: numberAppear 0.8s var(--film-ease);
+}
+
+.admin-banner-art {
+  animation: promoLogo 4s var(--film-ease) both;
+}
+
+.admin-table tbody tr[data-cinema-reveal] {
+  animation:
+    tableAppear 0.5s ease
+    var(--reveal-delay, 0ms)
+    backwards;
+}
+
+/* ===================================== */
+/* АНИМИРОВАННЫЙ ЛОГОТИП                 */
+/* ===================================== */
+
+.lumen-logo,
+.admin-logo {
+  position: relative;
+  overflow: hidden;
+}
+
+.lumen-logo::after,
+.admin-logo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    120deg,
+    transparent,
+    #ffffff30,
+    transparent
+  );
+
+  transform: translateX(-130%);
+
+  animation: statShine 3s 1s ease 1;
+
+  pointer-events: none;
+}
+
+/* ===================================== */
+/* КЛЮЧЕВЫЕ КАДРЫ                        */
+/* ===================================== */
+
+@keyframes kenBurns {
+  from {
+    transform: scale(1.02) translateX(0);
+  }
+
+  to {
+    transform: scale(1.13) translateX(-1%);
+  }
+}
+
+@keyframes filmRise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes filmTitle {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+    filter: blur(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes filmProgress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes cinemaMarquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes revealElement {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes featureFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes promoLighting {
+  0%, 100% {
+    transform: translate(-15%, 0);
+  }
+
+  50% {
+    transform: translate(15%, 10%);
+  }
+}
+
+@keyframes promoLogo {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotate(-12deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-8deg);
+  }
+}
+
+@keyframes statShine {
+  from {
+    transform: translateX(-130%);
+  }
+
+  to {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes numberAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tableAppear {
+  from {
+    opacity: 0.25;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===================================== */
+/* МОБИЛЬНАЯ ВЕРСИЯ                      */
+/* ===================================== */
+
+@media (max-width: 600px) {
+  .lumen-hero {
+    min-height: 720px;
+  }
+
+  .hero-information {
+    padding: 65px 24px 130px;
+  }
+
+  .hero-information h1 {
+    font-size: 46px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      90deg,
+      #000000cf,
+      #00000070
+    );
+  }
+
+  .hero-bottom {
+    left: 24px;
+    right: 24px;
+  }
+
+  .hero-controls button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hero-pagination {
+    gap: 5px;
+  }
+
+  .hero-pagination button {
+    width: 7px;
+  }
+
+  .hero-pagination button.active {
+    width: 23px;
+  }
+}
+
+/* Доступность */
+
+@media (prefers-reduced-motion: reduce) {
+  .lumen-hero *,
+  .cinema-marquee *,
+  .cinema-feature *,
+  .cinema-promo *,
+  .admin-stat *,
+  [data-cinema-reveal] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lumen-hero .hero-background {
+    transition: opacity 0.9s ease-in-out;
+  }
+
+  .lumen-hero .hero-background.active .hero-movie-image {
+    animation-duration: 3s !important;
+  }
+
+  .hero-timeline > div {
+    animation-duration: 3s !important;
+  }
+}

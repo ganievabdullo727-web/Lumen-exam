@@ -1,0 +1,472 @@
+/* LUMEN — ADVANCED MOTION SYSTEM */
+
+:root {
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Переход между страницами */
+
+.lumen-route-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+
+  width: 100%;
+  height: 3px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #e53632,
+    #d6b583,
+    transparent
+  );
+
+  pointer-events: none;
+
+  animation: lumenRouteSweep 0.8s ease both;
+}
+
+/* ===================================
+   HOME — АНИМАЦИИ ИЗОБРАЖЕНИЙ
+=================================== */
+
+.lumen-hero .hero-background {
+  transition: opacity 0.8s ease-in-out;
+}
+
+.lumen-hero
+.hero-background:nth-child(4n + 1).active
+.hero-movie-image {
+  animation: lumenZoomIn 3s linear both;
+}
+
+.lumen-hero
+.hero-background:nth-child(4n + 2).active
+.hero-movie-image {
+  animation: lumenZoomOut 3s linear both;
+}
+
+.lumen-hero
+.hero-background:nth-child(4n + 3).active
+.hero-movie-image {
+  animation: lumenPanLeft 3s linear both;
+}
+
+.lumen-hero
+.hero-background:nth-child(4n + 4).active
+.hero-movie-image {
+  animation: lumenPanRight 3s linear both;
+}
+
+.lumen-hero .hero-paused .hero-movie-image {
+  animation-play-state: paused !important;
+}
+
+.hero-timeline > div {
+  animation-duration: 3s !important;
+}
+
+.hero-information h1 {
+  animation: lumenTitle 0.8s var(--motion-ease) both;
+}
+
+.hero-description {
+  animation: lumenRise 0.7s 0.15s var(--motion-ease) both;
+}
+
+.hero-actions {
+  animation: lumenRise 0.7s 0.25s var(--motion-ease) both;
+}
+
+/* Движущаяся кинолента */
+
+.cinema-marquee-track {
+  animation: lumenMarquee 25s linear infinite;
+}
+
+/* ===================================
+   КАРТОЧКИ ФИЛЬМОВ
+=================================== */
+
+.cinema-card {
+  position: relative;
+  overflow: hidden;
+
+  transition:
+    transform 0.5s var(--motion-ease),
+    box-shadow 0.5s ease,
+    border-color 0.4s ease;
+}
+
+.cinema-card img {
+  transition:
+    transform 0.9s var(--motion-ease),
+    filter 0.5s ease;
+}
+
+.cinema-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    #ffffff15 50%,
+    transparent 70%
+  );
+
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+
+.cinema-card[data-lumen-reveal]::after {
+  animation: lumenShine 1.3s 0.2s ease both;
+}
+
+@media (hover: hover) {
+  .cinema-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow:
+      0 20px 40px #00000035,
+      0 0 0 1px #d6b58340;
+  }
+
+  .cinema-card:hover img {
+    transform: scale(1.1);
+    filter: brightness(1.12);
+  }
+}
+
+/* ===================================
+   КНОПКИ
+=================================== */
+
+button,
+.hero-primary,
+.hero-secondary,
+.lumen-admin-link {
+  transition:
+    transform 0.35s var(--motion-ease),
+    translate 0.35s var(--motion-ease),
+    scale 0.25s var(--motion-ease),
+    background-color 0.35s,
+    border-color 0.35s,
+    box-shadow 0.35s,
+    color 0.35s;
+}
+
+@media (hover: hover) {
+  button:not(:disabled):hover {
+    translate: 0 -2px;
+  }
+
+  .hero-primary:hover {
+    box-shadow: 0 10px 30px #e5363240;
+  }
+}
+
+button:not(:disabled):active,
+.hero-primary:active,
+.hero-secondary:active {
+  scale: 0.95;
+}
+
+/* ===================================
+   IMAX / DOLBY / VIP
+=================================== */
+
+.cinema-feature[data-lumen-reveal] .feature-icon {
+  animation: lumenFloat 2.5s ease-in-out 3;
+}
+
+.cinema-feature {
+  transition:
+    transform 0.5s var(--motion-ease),
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+
+.cinema-feature:hover {
+  transform: translateY(-6px);
+  border-color: #d6b58360;
+}
+
+/* Движущаяся подсветка баннера */
+
+.cinema-promo-light {
+  animation: lumenLighting 8s ease-in-out 2;
+}
+
+/* ===================================
+   КИНОЗАЛ И 3D-БИЛЕТЫ
+=================================== */
+
+.cinema-dark > .grid > section[data-lumen-reveal] {
+  animation: lumenTicketGlow 2s ease-out;
+}
+
+/* ===================================
+   ТРЕЙЛЕРЫ
+=================================== */
+
+.trailer-dialog[open] {
+  animation: lumenTrailerOpen 0.5s var(--motion-ease) both;
+}
+
+.trailer-dialog::backdrop {
+  animation: lumenFade 0.4s ease both;
+}
+
+/* ===================================
+   ЛОГОТИП
+=================================== */
+
+.lumen-logo:hover,
+.admin-logo:hover {
+  animation: lumenLogoBounce 0.7s var(--motion-ease);
+}
+
+/* ===================================
+   KEYFRAMES
+=================================== */
+
+@keyframes lumenRouteSweep {
+  from {
+    transform: translateX(-100%);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes lumenZoomIn {
+  from {
+    transform: scale(1.02);
+  }
+
+  to {
+    transform: scale(1.13);
+  }
+}
+
+@keyframes lumenZoomOut {
+  from {
+    transform: scale(1.15);
+  }
+
+  to {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes lumenPanLeft {
+  from {
+    transform: scale(1.13) translateX(4%);
+  }
+
+  to {
+    transform: scale(1.13) translateX(-4%);
+  }
+}
+
+@keyframes lumenPanRight {
+  from {
+    transform: scale(1.13) translateX(-4%);
+  }
+
+  to {
+    transform: scale(1.13) translateX(4%);
+  }
+}
+
+@keyframes lumenTitle {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes lumenRise {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lumenMarquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes lumenShine {
+  from {
+    transform: translateX(-130%);
+  }
+
+  to {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes lumenFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+}
+
+@keyframes lumenLighting {
+  0%, 100% {
+    transform: translateX(-20%);
+  }
+
+  50% {
+    transform: translateX(20%);
+  }
+}
+
+@keyframes lumenTicketGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 transparent;
+  }
+
+  50% {
+    box-shadow: 0 0 40px #d6b58320;
+  }
+}
+
+@keyframes lumenTrailerOpen {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes lumenFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lumenLogoBounce {
+  0%, 100% {
+    transform: rotate(0) scale(1);
+  }
+
+  40% {
+    transform: rotate(-8deg) scale(1.08);
+  }
+
+  70% {
+    transform: rotate(4deg);
+  }
+}
+
+/* Доступность */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* LUMEN — BUTTON & SELECT SPACING */
+
+body select:not([multiple]):not([size]) {
+  appearance: none;
+  -webkit-appearance: none;
+
+  min-height: 46px;
+
+  padding: 12px 40px 12px 20px;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23bca27c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 16px;
+
+  border-radius: 12px;
+  cursor: pointer;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+body select:hover {
+  border-color: #d6b583;
+}
+
+body select:focus-visible {
+  border-color: #d6b583;
+  box-shadow: 0 0 0 4px #d6b58312;
+}
+
+/* Основные кнопки */
+
+.hero-primary,
+.hero-secondary {
+  padding-inline: 30px;
+  min-height: 56px;
+}
+
+.premiere-details,
+.trailer-button,
+.catalog-more {
+  padding: 15px 22px;
+}
+
+/* Admin Panel */
+
+.lumen-admin .admin-primary,
+.lumen-admin .admin-secondary,
+.lumen-admin .admin-danger {
+  padding: 14px 22px;
+  min-height: 46px;
+}
+
+/* Категории фильмов */
+
+.catalog-filters button {
+  padding: 14px 25px;
+}

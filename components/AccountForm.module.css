@@ -1,0 +1,343 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: grid;
+  place-items: center;
+
+  min-height: 80vh;
+  padding: 75px 24px;
+
+  background: #0d0c0c;
+  color: #f5f1eb;
+}
+
+.light {
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+
+  background:
+    radial-gradient(
+      ellipse at 35% 40%,
+      #831c2445,
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 65% 60%,
+      #d6b58318,
+      transparent 30%
+    );
+
+  animation: movingLight 10s ease-in-out 2;
+}
+
+.card {
+  width: 100%;
+  max-width: 510px;
+
+  padding: clamp(25px, 5vw, 45px);
+
+  border: 1px solid #ffffff15;
+  border-radius: 28px;
+
+  background: linear-gradient(
+    145deg,
+    #1c1919,
+    #121212
+  );
+
+  box-shadow: 0 30px 100px #00000050;
+
+  animation: cardEntrance 0.85s
+    cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+
+  width: 65px;
+  height: 65px;
+  margin-bottom: 30px;
+
+  border-radius: 18px;
+
+  background: linear-gradient(
+    145deg,
+    #ef453d,
+    #bd1922
+  );
+
+  color: white;
+  font-size: 36px;
+  font-weight: 900;
+
+  animation: logoEntrance 1s ease;
+
+  transition: transform 0.4s ease;
+}
+
+.logo:hover {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.eyebrow {
+  color: #d6b583;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.card h1 {
+  margin: 20px 0;
+
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 850;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+
+  animation: textEntrance 0.8s 0.1s backwards;
+}
+
+.card h1 span {
+  color: #e53632;
+}
+
+.description {
+  color: #a39b96;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.form {
+  display: grid;
+  gap: 23px;
+
+  margin-top: 35px;
+}
+
+.form label {
+  display: grid;
+  gap: 11px;
+
+  color: #c8c1bb;
+  font-size: 13px;
+
+  animation: textEntrance 0.7s 0.2s backwards;
+}
+
+.form input {
+  width: 100%;
+  min-height: 54px;
+
+  padding: 16px 20px;
+
+  border: 1px solid #ffffff15;
+  border-radius: 13px;
+
+  background: #0e0e0e;
+  color: #f5f1eb;
+
+  outline: none;
+
+  transition:
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+
+.form input:focus {
+  border-color: #d6b583;
+
+  box-shadow: 0 0 0 4px #d6b58312;
+}
+
+.password {
+  position: relative;
+}
+
+.password input {
+  padding-right: 115px;
+}
+
+.password button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  padding: 10px;
+
+  color: #d6b583;
+  font-size: 12px;
+}
+
+.submit {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  min-height: 58px;
+  padding: 17px 25px;
+
+  border-radius: 14px;
+
+  background: linear-gradient(
+    130deg,
+    #ef453d,
+    #bd1922
+  );
+
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.submit span {
+  font-size: 25px;
+  transition: transform 0.4s;
+}
+
+.submit:hover:not(:disabled) {
+  transform: translateY(-3px);
+
+  box-shadow: 0 12px 35px #e5363240;
+}
+
+.submit:hover span {
+  transform: translate(4px, -4px);
+}
+
+.submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.submit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    115deg,
+    transparent,
+    #ffffff25,
+    transparent
+  );
+
+  transform: translateX(-130%);
+
+  transition: transform 0.7s ease;
+
+  pointer-events: none;
+}
+
+.submit:hover::after {
+  transform: translateX(130%);
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-top: 30px;
+  padding-top: 25px;
+
+  border-top: 1px solid #ffffff10;
+
+  color: #a39b96;
+  font-size: 13px;
+}
+
+.footer a {
+  color: #d6b583;
+  transition: color 0.3s;
+}
+
+.footer a:hover {
+  color: white;
+}
+
+.error,
+.success {
+  padding: 14px 17px;
+  border-radius: 12px;
+  font-size: 13px;
+
+  animation: textEntrance 0.4s ease;
+}
+
+.error {
+  background: #e5363215;
+  color: #ff7770;
+}
+
+.success {
+  background: #45c78a15;
+  color: #65d69a;
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes logoEntrance {
+  from {
+    opacity: 0;
+    transform: rotate(-20deg) scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+@keyframes textEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes movingLight {
+  0%, 100% {
+    transform: translateX(-10%);
+  }
+
+  50% {
+    transform: translateX(15%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before,
+  .page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

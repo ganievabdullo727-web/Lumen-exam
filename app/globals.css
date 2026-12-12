@@ -1,26 +1,114 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0c0c0c;
+  --foreground: #f5f1eb;
+  --cinema-red: #e53632;
+  --cinema-gold: #d6b583;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: #e53632;
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101010;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #393939;
+  border-radius: 10px;
+}
+
+.cinema-enter {
+  animation: cinemaEnter 0.7s ease both;
+}
+
+.cinema-hero-image {
+  animation: cinemaZoom 20s ease-out both;
+}
+
+.cinema-card {
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.cinema-card:hover {
+  transform: translateY(-6px);
+  border-color: #d6b58350;
+  box-shadow: 0 20px 45px #00000050;
+}
+
+.cinema-card img {
+  transition: transform 0.7s ease;
+}
+
+.cinema-card:hover img {
+  transform: scale(1.07);
+}
+
+@keyframes cinemaEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cinemaZoom {
+  from {
+    transform: scale(1.07);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cinema-enter,
+  .cinema-hero-image {
+    animation: none;
+  }
+
+  .cinema-card,
+  .cinema-card img {
+    transition: none;
+  }
 }

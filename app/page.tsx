@@ -1,103 +1,193 @@
-import Image from "next/image";
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 
-export default function Home() {
+import { getMovies, getSessions } from "@/lib/api";
+
+import HomeHero from "@/components/HomeHero";
+import HomeCollection from "@/components/HomeCollection";
+
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const [movies, sessions] = await Promise.all([
+    getMovies(),
+    getSessions(),
+  ]);
+
+  const t = await getTranslations("Cinema");
+
+  // Убираем повторяющиеся фильмы
+
+  const unique = Array.from(
+    new Map(movies.map((e) => [e.id, e])).values()
+  );
+
+  // В слайдере максимум 8 фильмов с сеансами
+
+  const featured = unique
+    .filter((movie) =>
+      sessions.some((session) => session.movieId === movie.id)
+    )
+    .slice(0, 8);
+
+  // В коллекции другие фильмы, без повторения слайдера
+
+  const collection = unique
+    .filter(
+      (movie) => !featured.some((e) => e.id === movie.id)
+    )
+    .sort(
+      (a, b) =>
+        Number(b.releaseDate?.startsWith("2026")) -
+        Number(a.releaseDate?.startsWith("2026"))
+    );
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* Автоматический слайдер */}
+
+      <HomeHero movies={featured} />
+
+      {/* Движущаяся кинолента */}
+
+      <div className="cinema-marquee" aria-hidden="true">
+
+        <div className="cinema-marquee-track">
+
+          {[1, 2].map((e) => (
+            <div key={e} className="cinema-marquee-group">
+
+              <span>LUMEN CINEMA</span>
+              <b>✦</b>
+
+              <span>IMAX EXPERIENCE</span>
+              <b>✦</b>
+
+              <span>PREMIERES 2026</span>
+              <b>✦</b>
+
+              <span>PREMIUM SEATS</span>
+              <b>✦</b>
+
+              <span>DOLBY SOUND</span>
+              <b>✦</b>
+
+              <span>INTERACTIVE 3D</span>
+              <b>✦</b>
+
+            </div>
+          ))}
+
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      </div>
+
+      {/* Новая коллекция с Limit */}
+
+      <HomeCollection movies={collection} />
+
+      {/* Преимущества кинотеатра */}
+
+      <section className="mx-auto max-w-[1600px] px-[5%] py-16">
+
+        <div className="grid gap-6 md:grid-cols-3">
+
+          {[
+            {
+              title: "IMAX",
+              icon: "◎",
+              description: "Immersive cinema experience",
+            },
+            {
+              title: "DOLBY",
+              icon: "◉",
+              description: "Powerful cinematic sound",
+            },
+            {
+              title: "VIP",
+              icon: "✦",
+              description: "Premium comfort",
+            },
+          ].map((e) => (
+            <article
+              key={e.title}
+              className="cinema-feature"
+            >
+              <div className="feature-icon">{e.icon}</div>
+
+              <h3>{e.title}</h3>
+
+              <p>{e.description}</p>
+            </article>
+          ))}
+
+        </div>
+
+      </section>
+
+      {/* Премиальный баннер */}
+
+      <section className="mx-auto max-w-[1600px] px-[5%] py-16">
+
+        <div className="cinema-promo cinema-dark">
+
+          <div className="cinema-promo-light" />
+
+          <div className="relative z-10">
+
+            <p className="text-xs tracking-[0.4em] text-[#d6b583]">
+              THE LUMEN EXPERIENCE
+            </p>
+
+            <h2 className="my-7 max-w-3xl text-4xl font-bold md:text-6xl">
+              {t("experience")}
+            </h2>
+
+            <p className="max-w-xl leading-8 text-neutral-400">
+              {t("experienceText")}
+            </p>
+
+            <Link
+              href="/schedule"
+              className="hero-primary mt-8"
+            >
+              {t("explore")} ↗
+            </Link>
+
+          </div>
+
+          <div className="cinema-promo-logo">
+            L.
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* Footer */}
+
+      <footer className="border-t border-[var(--site-border)] px-[5%] py-12">
+
+        <h2 className="text-3xl font-black tracking-widest">
+          LUMEN CINEMA
+        </h2>
+
+        <p className="mt-4 text-sm text-[var(--site-muted)]">
+          Beyond the ordinary.
+        </p>
+
+        <p className="mt-6 text-xs text-[var(--site-muted)]">
+          This product uses the TMDB API but is not endorsed
+          or certified by TMDB.
+        </p>
+
+        <p className="mt-5 text-xs text-[var(--site-muted)]">
+          © 2026 LUMEN Cinema
+        </p>
+
       </footer>
-    </div>
+
+    </main>
   );
 }
